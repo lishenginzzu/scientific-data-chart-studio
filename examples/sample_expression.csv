@@ -1,0 +1,13 @@
+gene,condition,time_h,rel_expr,sd,n
+TP53,Control,0,1.00,0.08,6
+TP53,Treatment,0,1.02,0.09,6
+TP53,Control,12,1.05,0.10,6
+TP53,Treatment,12,2.45,0.21,6
+TP53,Control,24,1.03,0.11,6
+TP53,Treatment,24,3.82,0.29,6
+BRCA1,Control,0,1.00,0.07,6
+BRCA1,Treatment,0,0.98,0.08,6
+BRCA1,Control,12,1.04,0.09,6
+BRCA1,Treatment,12,1.76,0.16,6
+BRCA1,Control,24,1.01,0.08,6
+BRCA1,Treatment,24,NA,NA,5

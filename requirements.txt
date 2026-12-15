@@ -1,0 +1,12 @@
+# Core stdlib-only tools (env_probe.py, data_profiler.py [CSV/TSV/JSON],
+# svg_editor.py, chart_auditor.py, contract_packager.py) require Python >= 3.9
+# with ZERO third-party dependencies.
+
+# Required for chart rendering (chart_builder.py, font_manager_ext.py)
+matplotlib>=3.6.0
+
+# Optional enhancements (detected dynamically via scripts/env_probe.py)
+# numpy>=1.24.0
+# pandas>=2.0.0
+# openpyxl>=3.1.0
+# cairosvg>=2.7.0

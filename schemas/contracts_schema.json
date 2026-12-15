@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Scientific Data Chart Skill Contracts",
+  "description": "Structured JSON contracts for declarative chart specification, bidirectional data-to-SVG traceability, 6-category audit reporting, and provenance manifests.",
+  "definitions": {
+    "chart_spec": {
+      "type": "object",
+      "required": ["figure_id", "preset", "panels", "export"],
+      "properties": {
+        "figure_id": { "type": "string", "description": "Unique figure identifier (e.g., fig01_gene_expr)." },
+        "preset": { "type": "string", "enum": ["nature", "science", "cell", "ieee", "cn_academic", "presentation"] },
+        "column_width": { "type": "string", "enum": ["single", "one_half", "double"], "default": "double" },
+        "figsize_in": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "Optional explicit [width_in, height_in] overriding preset column_width."
+        },
+        "palette": { "type": "string", "default": "okabe_ito" },
+        "layout": {
+          "type": "object",
+          "properties": {
+            "nrows": { "type": "integer", "minimum": 1 },
+            "ncols": { "type": "integer", "minimum": 1 },
+            "width_ratios": { "type": "array", "items": { "type": "number" } },
+            "height_ratios": { "type": "array", "items": { "type": "number" } },
+            "panel_labels": { "type": "boolean", "default": true }
+          }
+        },
+        "panels": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["panel_id", "chart_type", "source_file", "mapping"],
+            "properties": {
+              "panel_id": { "type": "string" },
+              "title": { "type": "string" },
+              "chart_type": {
+                "type": "string",
+                "enum": ["bar", "grouped_bar", "barh", "stacked_bar", "line", "scatter", "box", "violin", "heatmap", "volcano", "dotplot"]
+              },
+              "source_file": { "type": "string" },
+              "sheet_name": { "type": "string" },
+              "filters": { "type": "object" },
+              "mapping": {
+                "type": "object",
+                "properties": {
+                  "x": { "type": "string" },
+                  "y": { "type": "string" },
+                  "hue": { "type": "string" },
+                  "yerr": { "type": "string" },
+                  "yerr_type": { "type": "string", "description": "e.g., SD, SEM, 95% CI, IQR" },
+                  "size": { "type": "string" },
+                  "color": { "type": "string" },
+                  "label": { "type": "string" },
+                  "row": { "type": "string" },
+                  "col": { "type": "string" },
+                  "value": { "type": "string" },
+                  "n_col": { "type": "string" }
+                }
+              },
+              "axes": {
+                "type": "object",
+                "properties": {
+                  "xlabel": { "type": "string" },
+                  "ylabel": { "type": "string" },
+                  "xunit": { "type": "string" },
+                  "yunit": { "type": "string" },
+                  "xscale": { "type": "string", "enum": ["linear", "log"] },
+                  "yscale": { "type": "string", "enum": ["linear", "log"] },
+                  "xlim": { "type": "array", "items": { "type": "number" } },
+                  "ylim": { "type": "array", "items": { "type": "number" } },
+                  "xtick_rotation": { "type": "number" }
+                }
+              },
+              "annotations": {
+                "type": "object",
+                "properties": {
+                  "significance": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["x1", "x2", "label"],
+                      "properties": {
+                        "x1": { "type": ["number", "string"] },
+                        "x2": { "type": ["number", "string"] },
+                        "label": { "type": "string" },
+                        "p_value": { "type": "number" },
+                        "source_ref": { "type": "string" }
+                      }
+                    }
+                  },
+                  "sample_size_note": { "type": "string" },
+                  "scientific_entities": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            }
+          }
+        },
+        "export": {
+          "type": "object",
+          "required": ["output_dir", "basename"],
+          "properties": {
+            "output_dir": { "type": "string" },
+            "basename": { "type": "string" },
+            "formats": { "type": "array", "items": { "type": "string", "enum": ["svg", "pdf", "png"] } },
+            "dpi": { "type": "integer", "minimum": 150, "default": 600 },
+            "transparent": { "type": "boolean", "default": false }
+          }
+        }
+      }
+    },
+    "traceability_map": {
+      "type": "object",
+      "required": ["figure_id", "sources", "primitives", "reverse_index"],
+      "properties": {
+        "figure_id": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["source_file", "sha256", "row_count", "columns"],
+            "properties": {
+              "source_file": { "type": "string" },
+              "sha256": { "type": "string" },
+              "row_count": { "type": "integer" },
+              "columns": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "primitives": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["svg_gid", "panel_id", "primitive_type", "source_file", "row_indices", "column_map", "plotted_values"],
+            "properties": {
+              "svg_gid": { "type": "string" },
+              "panel_id": { "type": "string" },
+              "primitive_type": { "type": "string" },
+              "series": { "type": "string" },
+              "category": { "type": "string" },
+              "source_file": { "type": "string" },
+              "row_indices": { "type": "array", "items": { "type": "integer" } },
+              "column_map": { "type": "object" },
+              "plotted_values": { "type": "object" },
+              "color": { "type": "string" }
+            }
+          }
+        },
+        "reverse_index": {
+          "type": "object",
+          "description": "Maps 'source_file::row_index::column_name' -> list of svg_gid strings."
+        }
+      }
+    },
+    "audit_report": {
+      "type": "object",
+      "required": ["figure_id", "overall_status", "categories", "summary"],
+      "properties": {
+        "figure_id": { "type": "string" },
+        "overall_status": { "type": "string", "enum": ["PASS", "WARN", "FAIL"] },
+        "categories": {
+          "type": "object",
+          "required": [
+            "scientific_entities",
+            "spatial_relations",
+            "data_encoding",
+            "legend_annotations",
+            "editable_source",
+            "export_specs"
+          ]
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "pass_count": { "type": "integer" },
+            "warn_count": { "type": "integer" },
+            "fail_count": { "type": "integer" }
+          }
+        }
+      }
+    }
+  }
+}

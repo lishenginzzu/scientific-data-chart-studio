@@ -1,0 +1,72 @@
+{
+  "_comment": "[Illustrative Example Only — Non-Official] Demonstrates declarative multi-panel charting with bidirectional traceability.",
+  "figure_id": "demo_expr_v1",
+  "preset": "nature",
+  "column_width": "double",
+  "palette": "okabe_ito",
+  "layout": {
+    "nrows": 1,
+    "ncols": 2,
+    "panel_labels": true
+  },
+  "panels": [
+    {
+      "panel_id": "pA",
+      "title": "Gene expression at 12 h",
+      "chart_type": "grouped_bar",
+      "source_file": "sample_expression.csv",
+      "filters": { "time_h": "12" },
+      "mapping": {
+        "x": "gene",
+        "y": "rel_expr",
+        "hue": "condition",
+        "yerr": "sd",
+        "yerr_type": "SD"
+      },
+      "axes": {
+        "xlabel": "Gene",
+        "ylabel": "Relative expression",
+        "yunit": "fold change",
+        "ylim": [0, 3.4]
+      },
+      "annotations": {
+        "significance": [
+          { "x1": "TP53", "x2": "BRCA1", "label": "Illustrative ref.", "source_ref": "examples/sample_expression.csv" }
+        ],
+        "sample_size_note": "Mean ± SD, n = 6 per group",
+        "scientific_entities": ["TP53", "BRCA1"]
+      }
+    },
+    {
+      "panel_id": "pB",
+      "title": "TP53 time-course response",
+      "chart_type": "line",
+      "source_file": "sample_expression.csv",
+      "filters": { "gene": "TP53" },
+      "mapping": {
+        "x": "time_h",
+        "y": "rel_expr",
+        "hue": "condition",
+        "yerr": "sd",
+        "yerr_type": "SD"
+      },
+      "axes": {
+        "xlabel": "Time",
+        "xunit": "h",
+        "ylabel": "Relative expression",
+        "yunit": "fold change"
+      },
+      "annotations": {
+        "sample_size_note": "Mean ± SD, n = 6",
+        "scientific_entities": ["TP53"]
+      }
+    }
+  ],
+  "export": {
+    "output_dir": "/tmp/demo_out",
+    "basename": "demo_expr",
+    "formats": ["svg", "pdf", "png"],
+    "dpi": 600,
+    "transparent": false
+  }
+}

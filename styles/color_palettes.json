@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "schema_version": "1.0.0",
+    "description": "Colorblind-safe categorical, sequential, and diverging palettes for scientific data visualization. Never use rainbow/jet colormaps for quantitative data.",
+    "provenance": "Okabe & Ito (2008), Paul Tol (2021), Matplotlib perceptually uniform colormaps (van der Walt & Smith), and publication-inspired colorblind-checked sets."
+  },
+  "categorical": {
+    "okabe_ito": {
+      "description": "Gold-standard 8-color CVD-safe palette (Okabe & Ito, 2008).",
+      "colors": ["#0072B2", "#D55E00", "#009E73", "#CC79A7", "#E69F00", "#56B4E9", "#F0E442", "#000000"],
+      "cvd_safe": true
+    },
+    "tol_bright": {
+      "description": "Paul Tol Bright 7-color CVD-safe palette.",
+      "colors": ["#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377", "#BBBBBB"],
+      "cvd_safe": true
+    },
+    "tol_muted": {
+      "description": "Paul Tol Muted 9-color CVD-safe palette for dense multi-series plots.",
+      "colors": ["#332288", "#88CCEE", "#44AA99", "#117733", "#999933", "#DDCC77", "#CC6677", "#882255", "#AA4499"],
+      "cvd_safe": true
+    },
+    "aaas_safe": {
+      "description": "High-contrast journal palette avoiding red-green ambiguity.",
+      "colors": ["#3B4992", "#EE0000", "#008B45", "#631879", "#008280", "#BB0021", "#5F559B", "#A20056"],
+      "cvd_safe": false,
+      "note": "Use pair indices (0, 1, 4, 3) or pair with distinct markers/hatches when CVD-strictness is required."
+    },
+    "npg_inspired": {
+      "description": "Nature Publishing Group inspired palette (pair with markers/linestyles for grayscale/CVD clarity).",
+      "colors": ["#E64B35", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F", "#8491B4", "#91D1C2", "#DC0000", "#7E6148", "#B09C85"],
+      "cvd_safe": false,
+      "note": "Combine with distinct marker shapes or hatching for B&W print legibility."
+    },
+    "grayscale_print": {
+      "description": "High-contrast monochrome palette with paired hatches for B&W print.",
+      "colors": ["#1A1A1A", "#595959", "#969696", "#CCCCCC", "#F0F0F0"],
+      "hatches": ["", "///", "\\\\\\", "xxx", "..."],
+      "cvd_safe": true
+    }
+  },
+  "sequential_colormaps": {
+    "default": "viridis",
+    "recommended": ["viridis", "cividis", "plasma", "magma", "Blues", "YlGnBu"],
+    "forbidden": ["jet", "rainbow", "hsv", "gist_rainbow", "nipy_spectral"]
+  },
+  "diverging_colormaps": {
+    "default": "RdBu_r",
+    "recommended": ["RdBu_r", "PuOr", "PRGn", "BrBG", "coolwarm"],
+    "note": "Always center diverging colormaps at the meaningful neutral midpoint (e.g., 0 for log2FC or z-score)."
+  },
+  "markers_cycle": ["o", "s", "^", "D", "v", "P", "X", "*"],
+  "linestyles_cycle": ["-", "--", "-.", ":", [0, [5, 1, 1, 1]], [0, [3, 1, 1, 1, 1, 1]]],
+  "hatches_cycle": ["", "///", "\\\\\\", "...", "xxx", "+++"]
+}
